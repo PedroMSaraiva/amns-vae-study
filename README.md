@@ -16,10 +16,13 @@ A modern PyTorch implementation of Variational Auto-Encoder (VAE) for MNIST/Fash
 ### Installation
 ```bash
 # Using pip
-pip install torch torchvision numpy scipy matplotlib pillow loguru colorama imageio scikit-learn umap-learn
+git clone https://github.com/PedroMSaraiva/amns-vae-study.git
 
+cd amns-vae-study/
 # Using uv (recommended)
-uv pip install -e .
+uv sync
+# or with pip (make sure you are in a venv)
+pip install -r requirements.txt
 ```
 
 ### Basic Training
