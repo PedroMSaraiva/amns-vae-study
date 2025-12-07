@@ -1,70 +1,70 @@
-# Variational Auto-Encoder for MNIST
+# Variational Auto-Encoder para MNIST
 
-A modern PyTorch implementation of Variational Auto-Encoder (VAE) for MNIST/FashionMNIST based on [Auto-Encoding Variational Bayes](https://arxiv.org/pdf/1312.6114) by Kingma et al.
+Uma implementação moderna em PyTorch de Variational Auto-Encoder (VAE) para MNIST/FashionMNIST baseada em [Auto-Encoding Variational Bayes](https://arxiv.org/pdf/1312.6114) por Kingma et al.
 
-## ✨ Features
+## ✨ Funcionalidades
 
-* 🎨 **Latent Space Exploration**: Interpolation & arithmetic operations
-* 📊 **Multiple Visualizations**: 2D/3D manifolds, t-SNE, UMAP
-* 🎬 **Animated Training**: Auto-generated GIFs showing evolution
-* 🎯 **Dual Datasets**: MNIST digits & FashionMNIST clothing
+* 🎨 **Exploração do Espaço Latente**: Interpolação e operações aritméticas
+* 📊 **Múltiplas Visualizações**: Manifolds 2D/3D, t-SNE, UMAP
+* 🎬 **Treinamento Animado**: GIFs gerados automaticamente mostrando a evolução
+* 🎯 **Dois Datasets**: Dígitos MNIST e roupas FashionMNIST
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Início Rápido
 
-### Installation
+### Instalação
 ```bash
-# Using pip
+# Usando pip
 git clone https://github.com/PedroMSaraiva/amns-vae-study.git
 
 cd amns-vae-study/
-# Using uv (recommended)
+# Usando uv (recomendado)
 uv sync
-# or with pip (make sure you are in a venv)
+# ou com pip (certifique-se de estar em um venv)
 pip install -r requirements.txt
 ```
 
-### Basic Training
+### Treinamento Básico
 ```bash
-# Train on MNIST
+# Treinar no MNIST
 python run_main.py --dim_z 20 --num_epochs 60
 
-# Train on FashionMNIST
+# Treinar no FashionMNIST
 python run_main.py --dataset FashionMNIST --dim_z 32 --num_epochs 80
 ```
 
-### Advanced Examples
+### Exemplos Avançados
 ```bash
-# 2D latent space visualization
+# Visualização do espaço latente 2D
 python run_main.py --dim_z 2 --num_epochs 60 --PMLR
 
-# 3D latent space visualization
+# Visualização do espaço latente 3D
 python run_main.py --dim_z 3 --num_epochs 60 --PMLR
 
-# Latent space interpolation
+# Interpolação no espaço latente
 python run_main.py --dim_z 20 --num_epochs 60 --latent_interpolation
 
-# Latent space arithmetic (e.g., "7 - 1 + 4 = ?")
+# Aritmética no espaço latente (ex: "7 - 1 + 4 = ?")
 python run_main.py --dim_z 20 --num_epochs 60 --latent_arithmetic
 
-# Denoising autoencoder
+# Autoencoder de remoção de ruído
 python run_main.py --dim_z 20 --num_epochs 40 --add_noise
 
-# Load pretrained model and generate visualizations
+# Carregar modelo pré-treinado e gerar visualizações
 python run_main.py --load_model results/vae_model_z20_e60.pth --visualize_only --latent_interpolation --latent_arithmetic
 ```
 
 ---
 
-## 📊 Results
+## 📊 Resultados
 
-### Reconstruction Quality
-Different latent dimensions produce varying reconstruction quality:
+### Qualidade de Reconstrução
+Diferentes dimensões latentes produzem qualidade de reconstrução variada:
 
 <table align='center'>
 <tr align='center'>
-<td>Input</td>
+<td>Entrada</td>
 <td>2-D</td>
 <td>5-D</td>
 <td>10-D</td>
@@ -79,14 +79,14 @@ Different latent dimensions produce varying reconstruction quality:
 </tr>
 </table>
 
-### Denoising Performance
-VAE trained with salt & pepper noise learns to restore clean images:
+### Desempenho de Remoção de Ruído
+VAE treinado com ruído salt & pepper aprende a restaurar imagens limpas:
 
 <table align='center'>
 <tr align='center'>
 <td>Original</td>
-<td>Noisy Input</td>
-<td>Restored</td>
+<td>Entrada com Ruído</td>
+<td>Restaurada</td>
 </tr>
 <tr>
 <td><img src='res/input.jpg' height='280px'></td>
@@ -95,13 +95,13 @@ VAE trained with salt & pepper noise learns to restore clean images:
 </tr>
 </table>
 
-### 2D Latent Space Manifold
-Visualizing the learned manifold with 2-dimensional latent space:
+### Manifold do Espaço Latente 2D
+Visualizando o manifold aprendido com espaço latente de 2 dimensões:
 
 <table align='center'>
 <tr align='center'>
-<td>Generated Manifold</td>
-<td>Labeled Data Clusters</td>
+<td>Manifold Gerado</td>
+<td>Clusters de Dados Rotulados</td>
 </tr>
 <tr>
 <td><img src='res/dim_2_mf.jpg' height='380px'></td>
@@ -109,12 +109,12 @@ Visualizing the learned manifold with 2-dimensional latent space:
 </tr>
 </table>
 
-### 🎬 Training Evolution (GIFs)
-Watch how the model learns over time:
+### 🎬 Evolução do Treinamento (GIFs)
+Observe como o modelo aprende ao longo do tempo:
 
 <table align='center'>
 <tr align='center'>
-<td>Reconstruction Evolution</td>
+<td>Evolução da Reconstrução</td>
 </tr>
 <tr>
 <td><img src='res/PRR_evolution.gif' height='300px'></td>
@@ -123,8 +123,8 @@ Watch how the model learns over time:
 
 <table align='center'>
 <tr align='center'>
-<td>3D Manifold Grid Evolution</td>
-<td>3D Latent Space Evolution</td>
+<td>Evolução da Grade 3D do Manifold</td>
+<td>Evolução do Espaço Latente 3D</td>
 </tr>
 <tr>
 <td><img src='res/PMLR_3D_grid_evolution.gif' height='280px'></td>
@@ -132,39 +132,39 @@ Watch how the model learns over time:
 </tr>
 </table>
 
-### 🎨 Latent Space Exploration
+### 🎨 Exploração do Espaço Latente
 
-#### Interpolation
-Smooth transitions between different digits in latent space:
+#### Interpolação
+Transições suaves entre diferentes dígitos no espaço latente:
 
 <table align='center'>
 <tr align='center'>
-<td>Latent Space Interpolations</td>
+<td>Interpolações no Espaço Latente</td>
 </tr>
 <tr>
 <td><img src='res/latent_interpolation.jpg' height='400px'></td>
 </tr>
 </table>
 
-#### Arithmetic Operations
-Vector arithmetic in latent space (e.g., "7 - 1 + 4 = ?"):
+#### Operações Aritméticas
+Aritmética vetorial no espaço latente (ex: "7 - 1 + 4 = ?"):
 
 <table align='center'>
 <tr align='center'>
-<td>Latent Space Arithmetic</td>
+<td>Aritmética no Espaço Latente</td>
 </tr>
 <tr>
 <td><img src='res/latent_arithmetic.jpg' height='400px'></td>
 </tr>
 </table>
 
-### 📈 High-Dimensional Projections
-For latent spaces with `dim_z > 3`, automatic t-SNE and UMAP projections:
+### 📈 Projeções de Alta Dimensionalidade
+Para espaços latentes com `dim_z > 3`, projeções automáticas t-SNE e UMAP:
 
 <table align='center'>
 <tr align='center'>
-<td>t-SNE Projection</td>
-<td>UMAP Projection</td>
+<td>Projeção t-SNE</td>
+<td>Projeção UMAP</td>
 </tr>
 <tr>
 <td><img src='res/latent_tsne.jpg' height='280px'></td>
@@ -172,12 +172,12 @@ For latent spaces with `dim_z > 3`, automatic t-SNE and UMAP projections:
 </tr>
 </table>
 
-### 📊 Training Metrics
-Automatic generation of training history plots:
+### 📊 Métricas de Treinamento
+Geração automática de gráficos do histórico de treinamento:
 
 <table align='center'>
 <tr align='center'>
-<td>Training History</td>
+<td>Histórico de Treinamento</td>
 </tr>
 <tr>
 <td><img src='res/training_history.png' height='400px'></td>
@@ -186,115 +186,115 @@ Automatic generation of training history plots:
 
 ---
 
-## ⚙️ Configuration
+## ⚙️ Configuração
 
-### Core Parameters
-| Parameter | Description | Default | Recommended |
-|-----------|-------------|---------|-------------|
-| `--dim_z` | Latent space dimension | **REQUIRED** | 10-32 |
-| `--dataset` | Dataset choice | `MNIST` | `MNIST` or `FashionMNIST` |
-| `--num_epochs` | Training epochs | `20` | 40-80 |
-| `--batch_size` | Batch size | `128` | 64-256 |
-| `--learn_rate` | Learning rate | `1e-3` | `1e-4` to `1e-3` |
-| `--n_hidden` | Hidden units | `500` | 256-512 |
+### Parâmetros Principais
+| Parâmetro | Descrição | Padrão | Recomendado |
+|-----------|-----------|--------|-------------|
+| `--dim_z` | Dimensão do espaço latente | **OBRIGATÓRIO** | 10-32 |
+| `--dataset` | Escolha do dataset | `MNIST` | `MNIST` ou `FashionMNIST` |
+| `--num_epochs` | Épocas de treinamento | `20` | 40-80 |
+| `--batch_size` | Tamanho do lote | `128` | 64-256 |
+| `--learn_rate` | Taxa de aprendizado | `1e-3` | `1e-4` a `1e-3` |
+| `--n_hidden` | Unidades ocultas | `500` | 256-512 |
 
-### Visualization Options
-| Flag | Description |
-|------|-------------|
-| `--PRR` | Plot reproduction results (default: True) |
-| `--no-PRR` | Disable reproduction plots |
-| `--PMLR` | Plot manifold learning (for `dim_z=2` or `3`) |
-| `--latent_interpolation` | Generate interpolation visualizations |
-| `--latent_arithmetic` | Generate arithmetic visualizations |
+### Opções de Visualização
+| Flag | Descrição |
+|------|-----------|
+| `--PRR` | Plotar resultados de reprodução (padrão: True) |
+| `--no-PRR` | Desabilitar plots de reprodução |
+| `--PMLR` | Plotar aprendizado de manifold (para `dim_z=2` ou `3`) |
+| `--latent_interpolation` | Gerar visualizações de interpolação |
+| `--latent_arithmetic` | Gerar visualizações de aritmética |
 
-### Model Persistence
-| Flag | Description |
-|------|-------------|
-| `--save_model` | Save model after training (default: True) |
-| `--no-save_model` | Don't save model |
-| `--load_model PATH` | Load pretrained model from PATH |
-| `--visualize_only` | Only generate visualizations (requires `--load_model`) |
+### Persistência do Modelo
+| Flag | Descrição |
+|------|-----------|
+| `--save_model` | Salvar modelo após treinamento (padrão: True) |
+| `--no-save_model` | Não salvar modelo |
+| `--load_model PATH` | Carregar modelo pré-treinado do PATH |
+| `--visualize_only` | Apenas gerar visualizações (requer `--load_model`) |
 
-### Training Options
-| Flag | Description |
-|------|-------------|
-| `--add_noise` | Add salt & pepper noise for denoising |
-| `--results_path` | Output directory (default: `results/`) |
-
----
-
-## 📁 Output Files
-
-All outputs are saved to the `results/` directory:
-
-### 📈 Metrics
-- `training_history.png` - Training curves (Loss, Likelihood, KL-Div)
-- `training_history.csv` - Raw training data
-- `vae_model_z{dim}_e{epochs}.pth` - Saved model checkpoint
-
-### 🎬 Animations
-- `PRR_evolution.gif` - Reconstruction evolution
-- `PMLR_map_evolution.gif` - 2D manifold evolution
-- `PMLR_3D_grid_evolution.gif` - 3D grid evolution
-- `PMLR_3D_map_evolution.gif` - 3D scatter evolution
-
-### 🖼️ Images
-- `PRR_epoch_XX.jpg` - Reconstructed images
-- `PMLR_epoch_XX.jpg` - 2D manifold grid (dim_z=2)
-- `PMLR_map_epoch_XX.jpg` - 2D scatter plot (dim_z=2)
-- `PMLR_3D_epoch_XX.jpg` - 3D manifold grid (dim_z=3)
-- `PMLR_3D_map_epoch_XX.jpg` - 3D scatter plot (dim_z=3)
-- `latent_tsne.jpg` - t-SNE projection (dim_z>3)
-- `latent_umap.jpg` - UMAP projection (dim_z>3)
-- `latent_interpolation.jpg` - Latent interpolations
-- `latent_arithmetic.jpg` - Latent arithmetic results
+### Opções de Treinamento
+| Flag | Descrição |
+|------|-----------|
+| `--add_noise` | Adicionar ruído salt & pepper para remoção de ruído |
+| `--results_path` | Diretório de saída (padrão: `results/`) |
 
 ---
 
-## 💡 Usage Tips
+## 📁 Arquivos de Saída
 
-### Recommended Configurations
+Todos os resultados são salvos no diretório `results/`:
 
-**Quick Test** (5 minutes):
+### 📈 Métricas
+- `training_history.png` - Curvas de treinamento (Loss, Likelihood, KL-Div)
+- `training_history.csv` - Dados brutos de treinamento
+- `vae_model_z{dim}_e{epochs}.pth` - Checkpoint do modelo salvo
+
+### 🎬 Animações
+- `PRR_evolution.gif` - Evolução da reconstrução
+- `PMLR_map_evolution.gif` - Evolução do manifold 2D
+- `PMLR_3D_grid_evolution.gif` - Evolução da grade 3D
+- `PMLR_3D_map_evolution.gif` - Evolução do scatter 3D
+
+### 🖼️ Imagens
+- `PRR_epoch_XX.jpg` - Imagens reconstruídas
+- `PMLR_epoch_XX.jpg` - Grade do manifold 2D (dim_z=2)
+- `PMLR_map_epoch_XX.jpg` - Gráfico de dispersão 2D (dim_z=2)
+- `PMLR_3D_epoch_XX.jpg` - Grade do manifold 3D (dim_z=3)
+- `PMLR_3D_map_epoch_XX.jpg` - Gráfico de dispersão 3D (dim_z=3)
+- `latent_tsne.jpg` - Projeção t-SNE (dim_z>3)
+- `latent_umap.jpg` - Projeção UMAP (dim_z>3)
+- `latent_interpolation.jpg` - Interpolações latentes
+- `latent_arithmetic.jpg` - Resultados de aritmética latente
+
+---
+
+## 💡 Dicas de Uso
+
+### Configurações Recomendadas
+
+**Teste Rápido** (5 minutos):
 ```bash
 python run_main.py --dim_z 20 --num_epochs 20
 ```
 
-**Standard Training** (20 minutes):
+**Treinamento Padrão** (20 minutos):
 ```bash
 python run_main.py --dim_z 20 --num_epochs 60 --latent_interpolation --latent_arithmetic
 ```
 
-**Full Analysis** (40 minutes):
+**Análise Completa** (40 minutos):
 ```bash
 python run_main.py --dim_z 32 --num_epochs 80 --PMLR --latent_interpolation --latent_arithmetic
 ```
 
-**2D Manifold Exploration**:
+**Exploração de Manifold 2D**:
 ```bash
 python run_main.py --dim_z 2 --num_epochs 60 --PMLR
 ```
 
-**3D Manifold Exploration**:
+**Exploração de Manifold 3D**:
 ```bash
 python run_main.py --dim_z 3 --num_epochs 60 --PMLR
 ```
 
-### Dimension Guidelines
-- **dim_z = 2**: Perfect for 2D visualization, limited reconstruction quality
-- **dim_z = 5-10**: Good balance, decent reconstruction
-- **dim_z = 20-32**: Excellent reconstruction, use t-SNE/UMAP for visualization
-- **dim_z = 50+**: High capacity, may overfit on small datasets
+### Diretrizes de Dimensão
+- **dim_z = 2**: Perfeito para visualização 2D, qualidade de reconstrução limitada
+- **dim_z = 5-10**: Bom equilíbrio, reconstrução decente
+- **dim_z = 20-32**: Reconstrução excelente, use t-SNE/UMAP para visualização
+- **dim_z = 50+**: Alta capacidade, pode sofrer overfitting em datasets pequenos
 
-### Model Persistence Workflow
+### Fluxo de Trabalho de Persistência do Modelo
 
-**1. Train and save:**
+**1. Treinar e salvar:**
 ```bash
 python run_main.py --dim_z 20 --num_epochs 60
-# Model automatically saved to: results/vae_model_z20_e60.pth
+# Modelo salvo automaticamente em: results/vae_model_z20_e60.pth
 ```
 
-**2. Load and visualize:**
+**2. Carregar e visualizar:**
 ```bash
 python run_main.py --load_model results/vae_model_z20_e60.pth \
     --visualize_only \
@@ -302,54 +302,54 @@ python run_main.py --load_model results/vae_model_z20_e60.pth \
     --latent_arithmetic
 ```
 
-**3. Resume training:**
+**3. Retomar treinamento:**
 ```bash
 python run_main.py --load_model results/vae_model_z20_e60.pth \
     --dim_z 20 \
-    --num_epochs 40  # Will train for 40 more epochs
+    --num_epochs 40  # Treinará por mais 40 épocas
 ```
 
 ---
 
-## 🧪 Latent Space Exploration
+## 🧪 Exploração do Espaço Latente
 
-### Interpolation
-Generates smooth transitions between different digit pairs:
-- **How it works**: Linear interpolation in latent space: `z = (1-α)z₁ + αz₂`
-- **Use case**: Understand continuity of learned representations
-- **Output**: Grid showing 5 pairs × 10 interpolation steps
+### Interpolação
+Gera transições suaves entre diferentes pares de dígitos:
+- **Como funciona**: Interpolação linear no espaço latente: `z = (1-α)z₁ + αz₂`
+- **Caso de uso**: Entender a continuidade das representações aprendidas
+- **Saída**: Grade mostrando 5 pares × 10 passos de interpolação
 
-### Arithmetic
-Performs vector operations in latent space:
-- **How it works**: `z_result = z_A - z_B + z_C`, then decode
-- **Use case**: Discover semantic relationships (similar to word embeddings)
-- **Output**: Visual equations like "7 - 1 + 4 = ?"
-- **Examples**: 
-  - Remove characteristics: "8 - vertical_line + curve = 0"
-  - Transfer style: "stylized_7 - plain_7 + plain_4 = stylized_4"
+### Aritmética
+Realiza operações vetoriais no espaço latente:
+- **Como funciona**: `z_result = z_A - z_B + z_C`, depois decodifica
+- **Caso de uso**: Descobrir relações semânticas (similar a word embeddings)
+- **Saída**: Equações visuais como "7 - 1 + 4 = ?"
+- **Exemplos**: 
+  - Remover características: "8 - linha_vertical + curva = 0"
+  - Transferir estilo: "7_estilizado - 7_simples + 4_simples = 4_estilizado"
 
 ---
 
-## 🔧 Technical Details
+## 🔧 Detalhes Técnicos
 
-### Architecture
-- **Encoder**: `[784] → [500] → [latent_dim × 2]` (mean & log_variance)
+### Arquitetura
+- **Encoder**: `[784] → [500] → [latent_dim × 2]` (média e log_variância)
 - **Decoder**: `[latent_dim] → [500] → [784]`
-- **Activation**: ReLU
-- **Output**: Sigmoid (pixel values in [0, 1])
+- **Ativação**: ReLU
+- **Saída**: Sigmoid (valores de pixel em [0, 1])
 
-### Loss Function
+### Função de Perda
 ```
-Total Loss = Reconstruction Loss + KL Divergence
-           = -log p(x|z) + KL(q(z|x) || p(z))
+Perda Total = Perda de Reconstrução + Divergência KL
+            = -log p(x|z) + KL(q(z|x) || p(z))
 ```
 
-## 📚 References
+## 📚 Referências
 
-**Original Paper:**
+**Artigo Original:**
 - [Auto-Encoding Variational Bayes](https://arxiv.org/pdf/1312.6114) - Kingma & Welling (2013)
 
-**Based on:**
+**Baseado em:**
 - [Tensorflow-mnist-vae](https://github.com/hwalsuklee/tensorflow-mnist-VAE)
 - [dl_tutorial/vae](https://github.com/oduerr/dl_tutorial/tree/master/tensorflow/vae)
 - [vae-tf](https://github.com/fastforwardlabs/vae-tf)
