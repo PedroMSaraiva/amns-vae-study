@@ -336,7 +336,7 @@ Realiza operações vetoriais no espaço latente:
 - **Encoder**: `[784] → [500] → [latent_dim × 2]` (média e log_variância)
 - **Decoder**: `[latent_dim] → [500] → [784]`
 - **Ativação**: ReLU
-- **Saída**: Sigmoid (valores de pixel em [0, 1])
+- **Saida**: Sigmoid (valores de pixel em [0, 1])
 
 ### Função de Perda
 ```
